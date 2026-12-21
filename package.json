@@ -1,0 +1,21 @@
+{
+  "name": "satranc-pro",
+  "version": "4.4.0",
+  "description": "Çevrimdışı Satranç Pro Masaüstü Uygulaması",
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.satrancpro.app",
+    "productName": "Satranc Pro",
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}
