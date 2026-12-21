@@ -1,0 +1,28 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Depoyu İndir
+        uses: actions/checkout@v4
+
+      - name: Node.js Kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Electron ve Builder Kur
+        run: npm install --save-dev electron electron-builder
+
+      - name: EXE Dosyasını Derle
+        run: npx electron-builder --win portable
+
+      - name: Çıktıyı Yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: satranc-pro-exe
+          path: dist/*.exe
